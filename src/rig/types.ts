@@ -7,4 +7,5 @@ export type RigProps = {
   lookAt?: LookAt
   reacting?: boolean
   title?: string
+  cardLabel?: string
 }

@@ -44,7 +44,7 @@ function lidArc(cx: number, cy: number, rx: number) {
   return `M ${cx - span} ${cy - 1} Q ${cx} ${cy + rx * 0.42} ${cx + span} ${cy - 1}`
 }
 
-export function LivingMascot({ pose, lookAt = 'center', reacting = false, title }: RigProps) {
+export function LivingMascot({ pose, lookAt = 'center', reacting = false, title, cardLabel }: RigProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
   const leanRef = useRef<HTMLDivElement>(null)
@@ -467,6 +467,11 @@ export function LivingMascot({ pose, lookAt = 'center', reacting = false, title 
             <path ref={rightArmRef} className="living-stroke" />
             <g ref={cardRef} className="living-prop" style={{ opacity: shownPose === 'reviewer' ? 1 : 0 }}>
               <rect x="-84" y="-102" width="168" height="102" fill="#F2B705" stroke="#111111" strokeWidth="5" />
+              {cardLabel ? (
+                <text className="living-card-label" x="0" y="-51" textAnchor="middle" dominantBaseline="central">
+                  {cardLabel}
+                </text>
+              ) : null}
             </g>
             <circle ref={leftHandRef} className="living-mitten" r="13" />
             <circle ref={rightHandRef} className="living-mitten" r="13" />

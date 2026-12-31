@@ -53,7 +53,7 @@ export function About() {
                 <span className="shape-circle" />
               </div>
               <div className="about-mascot">
-                <Mascot pose="reviewer" lookAt="right" />
+                <Mascot pose="reviewer" lookAt="right" cardLabel="call" />
               </div>
             </div>
           </div>

@@ -11,6 +11,7 @@ type MascotProps = {
   interactive?: boolean
   reacting?: boolean
   onActivate?: () => void
+  cardLabel?: string
 }
 
 export function Mascot({
@@ -21,6 +22,7 @@ export function Mascot({
   interactive = true,
   reacting: reactingProp = false,
   onActivate,
+  cardLabel,
 }: MascotProps) {
   const [reacting, setReacting] = useState(false)
   const active = reacting || reactingProp
@@ -32,7 +34,7 @@ export function Mascot({
     return () => window.clearTimeout(timer)
   }, [reacting])
 
-  const art = <LivingMascot pose={pose} lookAt={lookAt} reacting={active} title={meta.alt} />
+  const art = <LivingMascot pose={pose} lookAt={lookAt} reacting={active} title={meta.alt} cardLabel={cardLabel} />
   const classes = ['mascot', `is-${meta.character}`, className ?? ''].filter(Boolean).join(' ')
 
   if (!interactive) {

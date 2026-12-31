@@ -1770,6 +1770,15 @@ input {
   opacity: 0;
 }
 
+.living-card-label {
+  fill: #111111;
+  font-family: var(--sans);
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
 .mascot-stage {
   position: absolute;
   inset: 0;
